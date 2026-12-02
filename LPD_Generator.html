@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&nbsp;</title>
+  <style>
+    :root {
+      --bg-app: #eef2f6;
+      --panel-bg: #ffffff;
+      --border: #cbd5e1;
+      --primary: #7f1d1d;
+      --primary-hover: #991b1b;
+      --accent: #1e3a8a;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .app-header span {
+      font-size: 0.78rem;
+      opacity: 0.92;
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #7f1d1d;
+    }
+
+    .btn-white:hover {
+      background: #f8fafc;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 3px 8px;
+      font-size: 0.73rem;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 495px 1fr;
+      gap: 20px;
+      padding: 20px;
+      max-width: 1740px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1200px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      height: fit-content;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-box {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-box h2 {
+      margin: 0 0 10px 0;
+      font-size: 0.84rem;
+      color: #7f1d1d;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    .form-group {
+      margin-bottom: 9px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .sub-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sub-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin-bottom: 6px;
+    }
+
+    .mini-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    .scroll-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .photo-admin-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px;
+    }
+
+    .photo-admin-item img {
+      width: 48px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .photo-admin-item span {
+      flex: 1;
+      font-size: 0.77rem;
+      color: #334155;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Pratinjau Lembar A4 */
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 40px;
+      overflow-x: auto;
+    }
+
+    .doc-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 18mm 22mm 18mm 22mm;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    .logo-only-kop {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      margin-bottom: 12pt;
+    }
+
+    .logo-only-kop img {
+      max-height: 56pt;
+      max-width: 190pt;
+      object-fit: contain;
+      display: block;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 11.5pt;
+      text-transform: uppercase;
+      margin: 4pt 0 14pt 0;
+      letter-spacing: 0.2pt;
+    }
+
+    table.lpd-structure {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    table.lpd-structure td {
+      vertical-align: top;
+      padding: 2pt 0;
+    }
+
+    .roman-col {
+      width: 24pt;
+      font-weight: bold;
+    }
+
+    .label-col {
+      width: 155pt;
+      font-weight: bold;
+    }
+
+    .colon-col {
+      width: 12pt;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .sub-bullet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    .sub-bullet-table td {
+      vertical-align: top;
+      padding: 1pt 0;
+    }
+
+    .pelaksana-inner-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 4pt;
+      font-size: 11pt;
+    }
+
+    .pelaksana-inner-table td {
+      padding: 0.5pt 0;
+      vertical-align: top;
+    }
+
+    .kesimpulan-intro {
+      text-align: justify;
+      margin-bottom: 5pt;
+    }
+
+    ul.kesimpulan-bullets {
+      margin: 0;
+      padding-left: 16pt;
+      list-style-type: disc;
+    }
+
+    ul.kesimpulan-bullets li {
+      text-align: justify;
+      margin-bottom: 5pt;
+      padding-left: 2pt;
+    }
+
+    .closing-sentence {
+      margin-top: 10pt;
+      text-align: justify;
+    }
+
+    .sign-block-wrapper {
+      margin-top: 12pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    table.made-in-table {
+      width: 52%;
+      margin-left: auto;
+      border-collapse: collapse;
+      font-size: 11pt;
+      margin-bottom: 8pt;
+    }
+
+    table.made-in-table td {
+      padding: 1pt 0;
+      vertical-align: top;
+    }
+
+    table.sign-two-col {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 11pt;
+      line-height: 1.35;
+    }
+
+    table.sign-two-col td {
+      width: 50%;
+      text-align: center;
+      vertical-align: top;
+      padding: 2pt 6pt;
+    }
+
+    .sign-space {
+      height: 52pt;
+    }
+
+    .sign-name-bold {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .doc-lampiran-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 11.5pt;
+      text-transform: uppercase;
+      margin: 0 0 14pt 0;
+      line-height: 1.4;
+    }
+
+    .doc-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12pt;
+    }
+
+    .doc-photo-box {
+      border: 1px solid #cbd5e1;
+      padding: 4pt;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .doc-photo-box img {
+      width: 100%;
+      height: 175pt;
+      object-fit: cover;
+      display: block;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 18mm 22mm 18mm 22mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+
+      .app-header,
+      .panel {
+        display: none !important;
+      }
+
+      .workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        overflow: visible !important;
+      }
+
+      .preview-area {
+        display: block !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        overflow: visible !important;
+      }
+
+      .doc-page {
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .page-break-before {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div>
+      <h1>Generator Laporan Perjalanan Dinas (LPD)</h1>
+      <span>Kronologi Terstruktur (Tanggal, Pukul, Lokasi & Tujuan, Hal yang Dilakukan) • Narasi Runtut Otomatis</span>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn btn-light" onclick="generateNarrativeReport()">Generate Narasi Runtut</button>
+      <button type="button" class="btn btn-white" onclick="exportWordLpd()">Unduh Word (.doc)</button>
+      <button type="button" class="btn btn-white" onclick="printLpdPdf()">Unduh / Cetak PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- PANEL INPUT MANUAL KIRI -->
+    <aside class="panel">
+
+      <!-- 1. Logo Instansi, Dasar & Maksud Tujuan -->
+      <div class="card-box">
+        <h2>1. Logo Instansi, Dasar & Maksud Tujuan (Manual)</h2>
+        <div class="form-group">
+          <label for="inLogoFile">Logo Instansi (Kop Surat Hanya Logo Instansi)</label>
+          <input type="file" id="inLogoFile" accept="image/*" onchange="handleLogoUpload(event)" />
+        </div>
+        <div class="form-group">
+          <label for="inDasarST">I. Dasar Pelaksanaan</label>
+          <input type="text" id="inDasarST" value="Surat Tugas Nomor : .../PP.00.02/K.BB-05/.../2026 tanggal ... 2026." oninput="renderDocument()" />
+        </div>
+        <div class="form-group">
+          <label for="inMaksud">II. Maksud dan Tujuan</label>
+          <textarea id="inMaksud" rows="2" oninput="renderDocument()">Dinas dalam rangka koordinasi dan penyampaian laporan ke Kantor Bawaslu RI;</textarea>
+        </div>
+      </div>
+
+      <!-- 2. III. Pelaksana Tugas -->
+      <div class="card-box">
+        <h2>2. III. Pelaksana Tugas & Jabatan (Manual)</h2>
+        <div id="pelaksanaAdminList"></div>
+        <button type="button" class="btn btn-outline" style="font-size:0.76rem; padding:5px 9px;" onclick="addPelaksana()">+ Tambah Pelaksana Tugas</button>
+      </div>
+
+      <!-- 3. IV. Waktu (Tanggal Mulai - Selesai) & Tempat -->
+      <div class="card-box">
+        <h2>3. IV. Waktu (Tanggal Mulai & Selesai) & Tempat</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inTglMulai">Tanggal Mulai</label>
+            <input type="date" id="inTglMulai" value="2026-12-02" onchange="syncDatesToText()" />
+          </div>
+          <div class="form-group">
+            <label for="inTglSelesai">Tanggal Selesai</label>
+            <input type="date" id="inTglSelesai" value="2026-12-03" onchange="syncDatesToText()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inHariTanggalText">Teks Hari / Tanggal Pelaksanaan</label>
+          <input type="text" id="inHariTanggalText" value="Rabu s.d Kamis, 02 - 03 Desember 2026" oninput="renderDocument()" />
+        </div>
+        <div class="form-group">
+          <label for="inTempatText">Tempat Pelaksanaan Tugas</label>
+          <textarea id="inTempatText" rows="2" oninput="renderDocument()">Kantor Bawaslu RI&#10;Jl. M.H. Thamrin No. 14, Jakarta Pusat</textarea>
+        </div>
+      </div>
+
+      <!-- 4. Kolom Isian Kronologi (Tanggal, Pukul, Lokasi & Tujuan, Hal yang Dilakukan) -->
+      <div class="card-box">
+        <h2>4. Kronologi Perjalanan & Kegiatan (Tanggal, Pukul, Lokasi & Tujuan, Hal Dilakukan)</h2>
+        <div class="form-group">
+          <label for="inPresetAlur">Pola Cepat Kronologi</label>
+          <select id="inPresetAlur" onchange="applyChronologyPreset(this.value)">
+            <option value="luar_kota_detail" selected>Luar Kota Detail (Kantor → Bandara naik Mobil → Pesawat → Bandara ke Hotel/Lokasi → Kegiatan & Kepulangan)</option>
+            <option value="dalam_kota_detail">Dalam Kota Detail (Kantor → Lokasi Tujuan → Kegiatan → Kembali ke Kantor)</option>
+          </select>
+          <div class="hint">Setiap baris kronologi dapat diisi, ditambah, dihapus, atau diurutkan secara manual.</div>
+        </div>
+
+        <div id="chronologyRowsContainer" class="scroll-list"></div>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn-outline" style="font-size:0.75rem; padding:4px 9px;" onclick="addChronologyRow()">+ Tambah Baris Kronologi</button>
+          <button type="button" class="btn btn-primary" onclick="generateNarrativeReport()">Naraksikan Otomatis ke Kesimpulan</button>
+        </div>
+      </div>
+
+      <!-- 5. Susunan Narasi V. Kesimpulan (Dapat Diedit Per Poin) -->
+      <div class="card-box">
+        <h2>5. Susunan Narasi V. Kesimpulan (Bisa Diedit Manual)</h2>
+        <div id="narrativeEditorContainer" class="scroll-list"></div>
+        <div class="action-bar">
+          <button type="button" class="btn btn-outline" style="font-size:0.75rem; padding:4px 9px;" onclick="addManualNarrativePoint()">+ Tambah Poin Narasi</button>
+        </div>
+      </div>
+
+      <!-- 6. Pengesahan (Mengetahui Manual) & Dokumentasi Foto -->
+      <div class="card-box">
+        <h2>6. Pengesahan (Mengetahui Manual) & Dokumentasi Foto</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inDibuatDi">Dibuat di</label>
+            <input type="text" id="inDibuatDi" value="Tanjungpandan" oninput="renderDocument()" />
+          </div>
+          <div class="form-group">
+            <label for="inPadaTanggal">Pada tanggal</label>
+            <input type="text" id="inPadaTanggal" value="03 Desember 2026" oninput="renderDocument()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inMengetahuiInstansi">Instansi / Keterangan Kolom Mengetahui (Manual)</label>
+          <textarea id="inMengetahuiInstansi" rows="2" oninput="renderDocument()">BADAN PENGAWAS PEMILIHAN UMUM&#10;KABUPATEN BELITUNG</textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inMengetahuiJabatan">Jabatan Mengetahui (Manual)</label>
+            <input type="text" id="inMengetahuiJabatan" value="KETUA" oninput="renderDocument()" />
+          </div>
+          <div class="form-group">
+            <label for="inMengetahuiNama">Nama Pejabat Mengetahui (Manual)</label>
+            <input type="text" id="inMengetahuiNama" value="REZEKI ARIS MUNAZAR" oninput="renderDocument()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inDocJudulLampiran">Judul Halaman Dokumentasi</label>
+          <textarea id="inDocJudulLampiran" rows="2" oninput="renderDocument()">DOKUMENTASI&#10;PELAKSANAAN PERJALANAN DINAS</textarea>
+        </div>
+        <div class="form-group">
+          <label for="inPhotosUpload">Unggah Foto Dokumentasi Kegiatan (Maks. 6 Foto)</label>
+          <input type="file" id="inPhotosUpload" accept="image/*" multiple onchange="handlePhotosUpload(event)" />
+          <div id="photoAdminList" class="scroll-list" style="margin-top:6px;"></div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- PRATINJAU DOKUMEN A4 -->
+    <section class="preview-area">
+
+      <!-- HALAMAN 1: LAPORAN PERJALANAN DINAS -->
+      <div id="lpdMainPage" class="doc-page">
+        <div class="logo-only-kop" id="outLogoKopWrapper"></div>
+
+        <div class="doc-title">LAPORAN PERJALANAN DINAS</div>
+
+        <table class="lpd-structure">
+          <tr>
+            <td class="roman-col">I.</td>
+            <td class="label-col">Dasar Pelaksanaan</td>
+            <td class="colon-col">:</td>
+            <td>
+              <table class="sub-bullet-table">
+                <tr>
+                  <td style="width:12pt;">-</td>
+                  <td id="outDasarST"></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="roman-col">II.</td>
+            <td class="label-col">Maksud dan Tujuan</td>
+            <td class="colon-col">:</td>
+            <td>
+              <table class="sub-bullet-table">
+                <tr>
+                  <td style="width:12pt;">-</td>
+                  <td style="text-align:justify;" id="outMaksud"></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="roman-col">III.</td>
+            <td class="label-col">Pelaksana</td>
+            <td class="colon-col">:</td>
+            <td id="outPelaksanaCell"></td>
+          </tr>
+          <tr>
+            <td class="roman-col">IV.</td>
+            <td colspan="3" style="font-weight:bold;">Waktu dan Tempat Pelaksanaan :</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td colspan="3" style="padding-left:2pt;">
+              <table class="sub-bullet-table">
+                <tr>
+                  <td style="width:12pt;">-</td>
+                  <td style="width:141pt;">Hari/Tanggal</td>
+                  <td style="width:12pt; text-align:center;">:</td>
+                  <td id="outHariTanggal"></td>
+                </tr>
+                <tr>
+                  <td>-</td>
+                  <td>Tempat</td>
+                  <td style="text-align:center;">:</td>
+                  <td id="outTempat"></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="roman-col">V.</td>
+            <td class="label-col">Kesimpulan</td>
+            <td class="colon-col">:</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td colspan="3">
+              <div class="kesimpulan-intro" id="outKesimpulanIntro"></div>
+              <ul class="kesimpulan-bullets" id="outKesimpulanBullets"></ul>
+            </td>
+          </tr>
+        </table>
+
+        <div class="closing-sentence">
+          Demikian laporan perjalanan dinas ini disampaikan, atas perhatian dan kesempatan yang telah diberikan diucapkan terima kasih.
+        </div>
+
+        <div class="sign-block-wrapper">
+          <table class="made-in-table">
+            <tr>
+              <td style="width:92pt;">Dibuat di</td>
+              <td style="width:10pt; text-align:center;">:</td>
+              <td id="outDibuatDi"></td>
+            </tr>
+            <tr>
+              <td>Pada tanggal</td>
+              <td style="text-align:center;">:</td>
+              <td id="outPadaTanggal"></td>
+            </tr>
+          </table>
+
+          <table class="sign-two-col">
+            <tr>
+              <td>
+                <div>Mengetahui</div>
+                <div style="font-weight:bold;" id="outMengetahuiInstansi"></div>
+                <div style="font-weight:bold;" id="outMengetahuiJabatan"></div>
+                <div class="sign-space"></div>
+                <div class="sign-name-bold" id="outMengetahuiNama"></div>
+              </td>
+              <td id="outPelaksanaSignCol"></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- HALAMAN 2: DOKUMENTASI FOTO -->
+      <div id="lpdPhotoPage" class="doc-page page-break-before" style="display:none;">
+        <div class="doc-lampiran-title" id="outDocJudulLampiran"></div>
+        <div class="doc-photo-grid" id="outDocPhotoGrid"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jum\'at', 'Sabtu'];
+    const BULAN_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const DEFAULT_LOGO_ONLY_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="320" height="84" viewBox="0 0 320 84">
+        <polygon points="42,6 64,6 56,26 34,26" fill="#dc2626"/>
+        <path d="M28,13 L10,27 L10,64 L42,80 L42,40 L23,29 Z" fill="#d4af37"/>
+        <path d="M56,13 L74,27 L74,64 L42,80 L42,40 L61,29 Z" fill="#dc2626"/>
+        <text x="86" y="42" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="900" letter-spacing="1" fill="#000000">BAWASLU</text>
+        <text x="86" y="58" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="bold" fill="#000000">BADAN PENGAWAS PEMILIHAN UMUM</text>
+        <text x="86" y="72" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="bold" letter-spacing="2.6" fill="#000000">KABUPATEN BELITUNG</text>
+      </svg>
+    `);
+
+    let logoDataUrl = DEFAULT_LOGO_ONLY_SVG;
+
+    let pelaksanaList = [
+      {
+        nama: 'REZEKI ARIS MUNAZAR',
+        instansi: 'Bawaslu Kabupaten Belitung',
+        jabatan: 'Ketua'
+      }
+    ];
+
+    // Setiap baris kronologi memuat: tanggal, pukul, lokasiAsal, lokasiTujuan, transportasi, aktivitas
+    let chronologyRows = [
+      {
+        tanggal: '2026-12-02',
+        pukul: '06:30 WIB',
+        lokasiAsal: 'Kantor Bawaslu Kabupaten Belitung',
+        lokasiTujuan: 'Bandara Tanjungpandan',
+        transportasi: 'transportasi darat (mobil)',
+        aktivitas: 'tiba di Bandara Tanjungpandan pada pukul 07:00 WIB'
+      },
+      {
+        tanggal: '2026-12-02',
+        pukul: '09:00 WIB',
+        lokasiAsal: 'Tanjungpandan',
+        lokasiTujuan: 'Jakarta',
+        transportasi: 'pesawat udara',
+        aktivitas: 'berangkat sesuai jadwal keberangkatan yakni pukul 09:00 WIB dan tiba di Bandara Soekarno Hatta Jakarta pada pukul 09:45 WIB'
+      },
+      {
+        tanggal: '2026-12-02',
+        pukul: '',
+        lokasiAsal: 'Bandara Soekarno Hatta',
+        lokasiTujuan: 'penginapan/hotel ...',
+        transportasi: 'transportasi darat/mobil',
+        aktivitas: 'tiba pada pukul 11:00 WIB selanjutnya Pelaksana Tugas beristirahat sembari mempersiapkan bahan laporan yang akan disampaikan keesokan harinya'
+      }
+    ];
+
+    let narrativePoints = [];
+    let photoItems = [];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseDateObj(iso) {
+      if (!iso) return null;
+      const [y, m, d] = iso.split('-').map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d);
+    }
+
+    function formatIndonesianFullDate(iso) {
+      const dt = parseDateObj(iso);
+      if (!dt) return '';
+      const dayName = HARI_ID[dt.getDay()];
+      const dayNum = String(dt.getDate()).padStart(2, '0');
+      const monthName = BULAN_ID[dt.getMonth()];
+      const yearNum = dt.getFullYear();
+      return `${dayName} ${dayNum} ${monthName.toLowerCase()} ${yearNum}`;
+    }
+
+    function syncDatesToText() {
+      const startIso = document.getElementById('inTglMulai').value;
+      const endIso = document.getElementById('inTglSelesai').value || startIso;
+      const d1 = parseDateObj(startIso);
+      const d2 = parseDateObj(endIso);
+      if (!d1) return;
+
+      const day1 = HARI_ID[d1.getDay()];
+      const tgl1 = String(d1.getDate()).padStart(2, '0');
+      const bln1 = BULAN_ID[d1.getMonth()];
+      const thn1 = d1.getFullYear();
+
+      if (!d2 || startIso === endIso) {
+        document.getElementById('inHariTanggalText').value = `${day1}, ${tgl1} ${bln1} ${thn1}`;
+        document.getElementById('inPadaTanggal').value = `${tgl1} ${bln1} ${thn1}`;
+      } else {
+        const day2 = HARI_ID[d2.getDay()];
+        const tgl2 = String(d2.getDate()).padStart(2, '0');
+        const bln2 = BULAN_ID[d2.getMonth()];
+        const thn2 = d2.getFullYear();
+        if (bln1 === bln2 && thn1 === thn2) {
+          document.getElementById('inHariTanggalText').value = `${day1} s.d ${day2}, ${tgl1} - ${tgl2} ${bln1} ${thn1}`;
+        } else {
+          document.getElementById('inHariTanggalText').value = `${day1} s.d ${day2}, ${tgl1} ${bln1} ${thn1} - ${tgl2} ${bln2} ${thn2}`;
+        }
+        document.getElementById('inPadaTanggal').value = `${tgl2} ${bln2} ${thn2}`;
+      }
+      renderDocument();
+    }
+
+    function applyChronologyPreset(preset) {
+      const dStart = document.getElementById('inTglMulai').value || '2026-12-02';
+      const dEnd = document.getElementById('inTglSelesai').value || dStart;
+
+      if (preset === 'dalam_kota_detail') {
+        chronologyRows = [
+          {
+            tanggal: dStart,
+            pukul: '08:00 WIB',
+            lokasiAsal: 'Kantor Bawaslu Kabupaten Belitung',
+            lokasiTujuan: 'lokasi pelaksanaan tugas di Kabupaten Belitung',
+            transportasi: 'transportasi darat (mobil)',
+            aktivitas: 'tiba di lokasi tujuan pada pukul 08:30 WIB dan langsung melaksanakan kegiatan sesuai surat tugas'
+          },
+          {
+            tanggal: dEnd,
+            pukul: '15:00 WIB',
+            lokasiAsal: 'lokasi pelaksanaan tugas di Kabupaten Belitung',
+            lokasiTujuan: 'Kantor Bawaslu Kabupaten Belitung',
+            transportasi: 'transportasi darat (mobil)',
+            aktivitas: 'tiba kembali di Kantor Bawaslu Kabupaten Belitung pada pukul 15:30 WIB dalam keadaan aman dan lancar'
+          }
+        ];
+      } else {
+        chronologyRows = [
+          {
+            tanggal: dStart,
+            pukul: '06:30 WIB',
+            lokasiAsal: 'Kantor Bawaslu Kabupaten Belitung',
+            lokasiTujuan: 'Bandara Tanjungpandan',
+            transportasi: 'transportasi darat (mobil)',
+            aktivitas: 'tiba di Bandara Tanjungpandan pada pukul 07:00 WIB'
+          },
+          {
+            tanggal: dStart,
+            pukul: '09:00 WIB',
+            lokasiAsal: 'Tanjungpandan',
+            lokasiTujuan: 'Jakarta',
+            transportasi: 'pesawat udara',
+            aktivitas: 'berangkat sesuai jadwal keberangkatan yakni pukul 09:00 WIB dan tiba di Bandara Soekarno Hatta Jakarta pada pukul 09:45 WIB'
+          },
+          {
+            tanggal: dStart,
+            pukul: '',
+            lokasiAsal: 'Bandara Soekarno Hatta',
+            lokasiTujuan: 'penginapan/hotel ...',
+            transportasi: 'transportasi darat/mobil',
+            aktivitas: 'tiba pada pukul 11:00 WIB selanjutnya Pelaksana Tugas beristirahat sembari mempersiapkan bahan laporan yang akan disampaikan keesokan harinya'
+          }
+        ];
+      }
+
+      renderChronologyAdmin();
+      generateNarrativeReport();
+    }
+
+    // Pelaksana Tugas Manual
+    function renderPelaksanaAdmin() {
+      const container = document.getElementById('pelaksanaAdminList');
+      container.innerHTML = pelaksanaList.map((p, idx) => `
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span>Pelaksana ${idx + 1}</span>
+            ${pelaksanaList.length > 1 ? `<button type="button" class="btn btn-danger" onclick="removePelaksana(${idx})">Hapus</button>` : ''}
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Nama Pelaksana Tugas" value="${escapeHtml(p.nama)}" oninput="updatePelaksana(${idx}, 'nama', this.value)" />
+          </div>
+          <div class="form-row">
+            <input type="text" placeholder="Instansi" value="${escapeHtml(p.instansi)}" oninput="updatePelaksana(${idx}, 'instansi', this.value)" />
+            <input type="text" placeholder="Jabatan" value="${escapeHtml(p.jabatan)}" oninput="updatePelaksana(${idx}, 'jabatan', this.value)" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addPelaksana() {
+      pelaksanaList.push({ nama: '', instansi: 'Bawaslu Kabupaten Belitung', jabatan: '' });
+      renderPelaksanaAdmin();
+      renderDocument();
+    }
+
+    function removePelaksana(idx) {
+      pelaksanaList.splice(idx, 1);
+      renderPelaksanaAdmin();
+      renderDocument();
+    }
+
+    function updatePelaksana(idx, field, val) {
+      pelaksanaList[idx][field] = val;
+      renderDocument();
+    }
+
+    // Kolom Isian Kronologi Terstruktur
+    function renderChronologyAdmin() {
+      const container = document.getElementById('chronologyRowsContainer');
+      container.innerHTML = chronologyRows.map((row, idx) => `
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span>Kronologi Poin ${idx + 1}</span>
+            <div>
+              <button type="button" class="btn btn-outline" style="padding:2px 6px; font-size:0.7rem;" onclick="moveChronology(${idx}, -1)">↑</button>
+              <button type="button" class="btn btn-outline" style="padding:2px 6px; font-size:0.7rem;" onclick="moveChronology(${idx}, 1)">↓</button>
+              ${chronologyRows.length > 1 ? `<button type="button" class="btn btn-danger" onclick="removeChronologyRow(${idx})">Hapus</button>` : ''}
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-bottom:6px;">
+            <div>
+              <span class="mini-label">Tanggal</span>
+              <input type="date" value="${escapeHtml(row.tanggal)}" onchange="updateChronologyRow(${idx}, 'tanggal', this.value)" />
+            </div>
+            <div>
+              <span class="mini-label">Pukul</span>
+              <input type="text" placeholder="Contoh: 06:30 WIB" value="${escapeHtml(row.pukul)}" oninput="updateChronologyRow(${idx}, 'pukul', this.value)" />
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-bottom:6px;">
+            <div>
+              <span class="mini-label">Lokasi Asal</span>
+              <input type="text" placeholder="Contoh: Kantor Bawaslu Kab. Belitung" value="${escapeHtml(row.lokasiAsal)}" oninput="updateChronologyRow(${idx}, 'lokasiAsal', this.value)" />
+            </div>
+            <div>
+              <span class="mini-label">Lokasi Tujuan</span>
+              <input type="text" placeholder="Contoh: Bandara Tanjungpandan" value="${escapeHtml(row.lokasiTujuan)}" oninput="updateChronologyRow(${idx}, 'lokasiTujuan', this.value)" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:6px;">
+            <span class="mini-label">Transportasi / Moda</span>
+            <input type="text" placeholder="Contoh: transportasi darat (mobil) / pesawat udara / travel/taksi" value="${escapeHtml(row.transportasi)}" oninput="updateChronologyRow(${idx}, 'transportasi', this.value)" />
+          </div>
+
+          <div>
+            <span class="mini-label">Hal yang Dilakukan / Waktu Tiba</span>
+            <textarea rows="2" placeholder="Contoh: tiba pada pukul 07:00 WIB atau beristirahat sembari menyiapkan bahan laporan..." oninput="updateChronologyRow(${idx}, 'aktivitas', this.value)">${escapeHtml(row.aktivitas)}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addChronologyRow() {
+      const defaultDate = document.getElementById('inTglMulai').value || '';
+      chronologyRows.push({
+        tanggal: defaultDate,
+        pukul: '',
+        lokasiAsal: '',
+        lokasiTujuan: '',
+        transportasi: '',
+        aktivitas: ''
+      });
+      renderChronologyAdmin();
+    }
+
+    function removeChronologyRow(idx) {
+      chronologyRows.splice(idx, 1);
+      renderChronologyAdmin();
+    }
+
+    function updateChronologyRow(idx, field, val) {
+      chronologyRows[idx][field] = val;
+    }
+
+    function moveChronology(idx, dir) {
+      const next = idx + dir;
+      if (next < 0 || next >= chronologyRows.length) return;
+      const tmp = chronologyRows[idx];
+      chronologyRows[idx] = chronologyRows[next];
+      chronologyRows[next] = tmp;
+      renderChronologyAdmin();
+    }
+
+    // Merangkai Narasi Detail Otomatis per Poin
+    function generateNarrativeReport() {
+      const points = [];
+      let prevDate = '';
+
+      chronologyRows.forEach((row, idx) => {
+        const dateStr = formatIndonesianFullDate(row.tanggal);
+        const pukul = (row.pukul || '').trim();
+        const asal = (row.lokasiAsal || '').trim();
+        const tujuan = (row.lokasiTujuan || '').trim();
+        const moda = (row.transportasi || '').trim();
+        const act = (row.aktivitas || '').replace(/[.;]+$/, '').trim();
+
+        const hasAny = dateStr || pukul || asal || tujuan || moda || act;
+        if (!hasAny) return;
+
+        const isFirst = idx === 0;
+        const isNewDate = dateStr && dateStr !== prevDate;
+        if (dateStr) prevDate = dateStr;
+
+        const isAirOrShip = /pesawat|kapal|feri|ferry|penerbangan/i.test(moda);
+        const hasRoute = Boolean(asal || tujuan);
+
+        let sentence = '';
+
+        if (isAirOrShip && hasRoute) {
+          const lead = (isFirst || isNewDate) && dateStr
+            ? `Bahwa pada hari ${dateStr}${pukul ? ` pukul ${pukul}` : ''}`
+            : `Bahwa selanjutnya${pukul ? ` pada pukul ${pukul}` : ''}`;
+
+          const routePhrase = asal && tujuan
+            ? `${moda} dari ${asal} menuju ${tujuan}`
+            : tujuan
+              ? `${moda} menuju ${tujuan}`
+              : `${moda} dari ${asal}`;
+
+          const actLower = act ? (act.charAt(0).toLowerCase() + act.slice(1)) : '';
+          if (/^berangkat|^tiba|^meluncur|^terbang/i.test(actLower)) {
+            sentence = `${lead} ${routePhrase} ${actLower}`;
+          } else if (actLower) {
+            sentence = `${lead} ${routePhrase} berangkat sesuai jadwal${pukul ? ` yakni pukul ${pukul}` : ''} dan ${actLower}`;
+          } else {
+            sentence = `${lead} ${routePhrase} berangkat sesuai jadwal`;
+          }
+        } else if (hasRoute) {
+          const lead = (isFirst || isNewDate) && dateStr
+            ? `Bahwa pada hari ${dateStr}${pukul ? ` pukul ${pukul}` : ''} Pelaksana Tugas`
+            : `Bahwa selanjutnya Pelaksana Tugas${pukul ? ` pada pukul ${pukul}` : ''}`;
+
+          const moveVerb = isFirst || isNewDate ? 'berangkat' : 'melanjutkan perjalanan';
+          const fromTo = asal && tujuan
+            ? ` dari ${asal} menuju ${tujuan}`
+            : tujuan
+              ? ` menuju ${tujuan}`
+              : ` dari ${asal}`;
+          const viaModa = moda ? ` menggunakan ${moda}` : '';
+          const actLower = act ? (act.charAt(0).toLowerCase() + act.slice(1)) : '';
+
+          if (actLower) {
+            const joinWord = /^(tiba|dan\s+tiba|selanjutnya|kemudian|lalu)/i.test(actLower) ? ' dan ' : ' serta ';
+            const cleanJoin = actLower.startsWith('dan ') ? ' ' + actLower : joinWord + actLower;
+            sentence = `${lead} ${moveVerb}${fromTo}${viaModa}${cleanJoin}`;
+          } else {
+            sentence = `${lead} ${moveVerb}${fromTo}${viaModa}`;
+          }
+        } else {
+          const lead = (isFirst || isNewDate) && dateStr
+            ? `Bahwa pada hari ${dateStr}${pukul ? ` pukul ${pukul}` : ''} Pelaksana Tugas`
+            : `Bahwa selanjutnya${pukul ? ` pada pukul ${pukul}` : ''} Pelaksana Tugas`;
+          const actLower = act ? (act.charAt(0).toLowerCase() + act.slice(1)) : '';
+          sentence = `${lead} ${actLower}`;
+        }
+
+        sentence = sentence.replace(/\s+/g, ' ').trim();
+        if (!/[.;]$/.test(sentence)) sentence += ';';
+        points.push(sentence);
+      });
+
+      narrativePoints = points;
+      renderNarrativeEditors();
+      renderDocument();
+    }
+
+    function renderNarrativeEditors() {
+      const container = document.getElementById('narrativeEditorContainer');
+      container.innerHTML = narrativePoints.map((pt, idx) => `
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span>Poin Narasi ${idx + 1}</span>
+            <div>
+              <button type="button" class="btn btn-outline" style="padding:2px 6px; font-size:0.7rem;" onclick="moveNarrative(${idx}, -1)">↑</button>
+              <button type="button" class="btn btn-outline" style="padding:2px 6px; font-size:0.7rem;" onclick="moveNarrative(${idx}, 1)">↓</button>
+              <button type="button" class="btn btn-danger" onclick="removeNarrative(${idx})">Hapus</button>
+            </div>
+          </div>
+          <textarea rows="3" oninput="editNarrative(${idx}, this.value)">${escapeHtml(pt)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function editNarrative(idx, val) {
+      narrativePoints[idx] = val;
+      renderDocument();
+    }
+
+    function addManualNarrativePoint() {
+      const tglIso = document.getElementById('inTglMulai').value;
+      const tglStr = formatIndonesianFullDate(tglIso);
+      const prefix = tglStr ? `Bahwa pada hari ${tglStr} pukul ... WIB, Pelaksana Tugas ` : `Bahwa pada pukul ... WIB, Pelaksana Tugas `;
+      narrativePoints.push(prefix);
+      renderNarrativeEditors();
+      renderDocument();
+    }
+
+    function removeNarrative(idx) {
+      narrativePoints.splice(idx, 1);
+      renderNarrativeEditors();
+      renderDocument();
+    }
+
+    function moveNarrative(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= narrativePoints.length) return;
+      const tmp = narrativePoints[idx];
+      narrativePoints[idx] = narrativePoints[target];
+      narrativePoints[target] = tmp;
+      renderNarrativeEditors();
+      renderDocument();
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) {
+        logoDataUrl = DEFAULT_LOGO_ONLY_SVG;
+        renderDocument();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        logoDataUrl = e.target.result;
+        renderDocument();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePhotosUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const slots = 6 - photoItems.length;
+      if (slots <= 0) {
+        alert('Maksimal 6 foto dokumentasi.');
+        event.target.value = '';
+        return;
+      }
+      Promise.all(
+        files.slice(0, slots).map(f => new Promise(resolve => {
+          const r = new FileReader();
+          r.onload = e => resolve({ name: f.name, src: e.target.result });
+          r.readAsDataURL(f);
+        }))
+      ).then(loaded => {
+        photoItems = photoItems.concat(loaded);
+        renderPhotoAdminList();
+        renderDocument();
+        event.target.value = '';
+      });
+    }
+
+    function renderPhotoAdminList() {
+      const listEl = document.getElementById('photoAdminList');
+      listEl.innerHTML = photoItems.map((p, idx) => `
+        <div class="photo-admin-item">
+          <img src="${p.src}" alt="Foto ${idx + 1}" />
+          <span>${escapeHtml(p.name)}</span>
+          <button type="button" class="btn btn-danger" onclick="removePhoto(${idx})">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    function removePhoto(idx) {
+      photoItems.splice(idx, 1);
+      renderPhotoAdminList();
+      renderDocument();
+    }
+
+    function toTitleCaseName(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function renderDocument() {
+      document.getElementById('outLogoKopWrapper').innerHTML =
+        `<img src="${logoDataUrl}" alt="Logo Instansi" />`;
+
+      document.getElementById('outDasarST').textContent = document.getElementById('inDasarST').value.trim();
+
+      const maksudRaw = document.getElementById('inMaksud').value.trim();
+      document.getElementById('outMaksud').textContent = maksudRaw;
+
+      const pelaksanaHtml = pelaksanaList.map((p, idx) => `
+        <table class="pelaksana-inner-table">
+          <tr>
+            <td style="width:16pt;">${idx + 1}.</td>
+            <td style="width:65pt;">Nama</td>
+            <td style="width:10pt; text-align:center;">:</td>
+            <td style="font-weight:bold;">${escapeHtml(p.nama)}</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Instansi</td>
+            <td style="text-align:center;">:</td>
+            <td>${escapeHtml(p.instansi)}</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Jabatan</td>
+            <td style="text-align:center;">:</td>
+            <td>${escapeHtml(p.jabatan)}</td>
+          </tr>
+        </table>
+      `).join('');
+      document.getElementById('outPelaksanaCell').innerHTML = pelaksanaHtml;
+
+      document.getElementById('outHariTanggal').textContent = document.getElementById('inHariTanggalText').value.trim();
+      const tempatLines = document.getElementById('inTempatText').value.trim().split('\n').map(escapeHtml).join('<br />');
+      document.getElementById('outTempat').innerHTML = tempatLines;
+
+      const tujuanRingkas = maksudRaw
+        .replace(/^dinas\s+dalam\s+rangka\s+/i, '')
+        .replace(/^dinas\s+/i, '')
+        .replace(/[.;]+$/, '')
+        .trim();
+      document.getElementById('outKesimpulanIntro').textContent =
+        `Bahwa rangkaian kegiatan ${tujuanRingkas}, diantaranya sebagai berikut:`;
+
+      document.getElementById('outKesimpulanBullets').innerHTML = narrativePoints
+        .filter(pt => pt.trim().length > 0)
+        .map(pt => `<li>${escapeHtml(pt)}</li>`)
+        .join('');
+
+      document.getElementById('outDibuatDi').textContent = document.getElementById('inDibuatDi').value.trim();
+      document.getElementById('outPadaTanggal').textContent = document.getElementById('inPadaTanggal').value.trim();
+
+      const mengetahuiInstLines = document.getElementById('inMengetahuiInstansi').value
+        .trim()
+        .split('\n')
+        .map(escapeHtml)
+        .join('<br />');
+      document.getElementById('outMengetahuiInstansi').innerHTML = mengetahuiInstLines;
+      document.getElementById('outMengetahuiJabatan').textContent = document.getElementById('inMengetahuiJabatan').value.trim();
+      document.getElementById('outMengetahuiNama').textContent = document.getElementById('inMengetahuiNama').value.trim().toUpperCase();
+
+      const signPelaksanaHtml = pelaksanaList.map((p, idx) => `
+        <div style="${idx > 0 ? 'margin-top:14pt;' : ''}">
+          ${idx === 0 ? '<div>Yang Melaporkan,</div>' : ''}
+          <div class="sign-space"></div>
+          <div class="sign-name-bold">${escapeHtml(toTitleCaseName(p.nama))}</div>
+        </div>
+      `).join('');
+      document.getElementById('outPelaksanaSignCol').innerHTML = signPelaksanaHtml;
+
+      const photoPage = document.getElementById('lpdPhotoPage');
+      const photoGrid = document.getElementById('outDocPhotoGrid');
+      if (photoItems.length > 0) {
+        photoPage.style.display = 'block';
+        const judulLamp = document.getElementById('inDocJudulLampiran').value
+          .trim()
+          .split('\n')
+          .map(escapeHtml)
+          .join('<br />');
+        document.getElementById('outDocJudulLampiran').innerHTML = judulLamp;
+        photoGrid.innerHTML = photoItems.map((p, i) => `
+          <div class="doc-photo-box">
+            <img src="${p.src}" alt="Dokumentasi ${i + 1}" />
+          </div>
+        `).join('');
+      } else {
+        photoPage.style.display = 'none';
+        photoGrid.innerHTML = '';
+      }
+    }
+
+    function printLpdPdf() {
+      const prevTitle = document.title;
+      document.title = '';
+      window.print();
+      setTimeout(() => {
+        document.title = prevTitle;
+      }, 300);
+    }
+
+    function exportWordLpd() {
+      const mainHtml = document.getElementById('lpdMainPage').innerHTML;
+      const hasPhotos = photoItems.length > 0;
+      let photoSectionHtml = '';
+
+      if (hasPhotos) {
+        const judulLamp = document.getElementById('inDocJudulLampiran').value
+          .trim()
+          .split('\n')
+          .map(escapeHtml)
+          .join('<br />');
+        const rows = [];
+        for (let i = 0; i < photoItems.length; i += 2) {
+          const left = photoItems[i];
+          const right = photoItems[i + 1];
+          rows.push(`
+            <tr>
+              <td style="width:50%; padding:4pt; text-align:center; vertical-align:top;">
+                <img src="${left.src}" style="width:100%; max-height:175pt; object-fit:cover;" />
+              </td>
+              <td style="width:50%; padding:4pt; text-align:center; vertical-align:top;">
+                ${right ? `<img src="${right.src}" style="width:100%; max-height:175pt; object-fit:cover;" />` : '&nbsp;'}
+              </td>
+            </tr>
+          `);
+        }
+        photoSectionHtml = `
+          <br clear="all" style="page-break-before:always; mso-break-before:page;" />
+          <div class="doc-lampiran-title">${judulLamp}</div>
+          <table style="width:100%; border-collapse:collapse;">
+            ${rows.join('')}
+          </table>
+        `;
+      }
+
+      const wordDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <style>
+            @page LpdSection {
+              size: 210mm 297mm;
+              mso-page-orientation: portrait;
+              margin: 18mm 22mm 18mm 22mm;
+              mso-header-margin: 0mm;
+              mso-footer-margin: 0mm;
+            }
+            div.LpdSection { page: LpdSection; }
+            body {
+              font-family: Arial, sans-serif;
+              font-size: 11pt;
+              line-height: 145%;
+              color: #000000;
+            }
+            .logo-only-kop {
+              text-align: left;
+              margin-bottom: 12pt;
+            }
+            .logo-only-kop img {
+              max-height: 56pt;
+              width: auto;
+            }
+            .doc-title {
+              text-align: center;
+              font-weight: bold;
+              font-size: 11.5pt;
+              text-transform: uppercase;
+              margin: 4pt 0 14pt 0;
+            }
+            table.lpd-structure {
+              width: 100%;
+              border-collapse: collapse;
+              font-size: 11pt;
+            }
+            table.lpd-structure td {
+              vertical-align: top;
+              padding: 2pt 0;
+            }
+            .roman-col { width: 22pt; font-weight: bold; }
+            .label-col { width: 150pt; font-weight: bold; }
+            .colon-col { width: 12pt; text-align: center; font-weight: bold; }
+            table.sub-bullet-table,
+            table.pelaksana-inner-table {
+              width: 100%;
+              border-collapse: collapse;
+              font-size: 11pt;
+            }
+            table.sub-bullet-table td,
+            table.pelaksana-inner-table td {
+              vertical-align: top;
+              padding: 1pt 0;
+            }
+            .kesimpulan-intro {
+              text-align: justify;
+              margin-bottom: 5pt;
+            }
+            ul.kesimpulan-bullets {
+              margin: 0;
+              padding-left: 16pt;
+            }
+            ul.kesimpulan-bullets li {
+              text-align: justify;
+              margin-bottom: 5pt;
+            }
+            .closing-sentence {
+              margin-top: 10pt;
+              text-align: justify;
+            }
+            table.made-in-table {
+              width: 52%;
+              margin-left: auto;
+              border-collapse: collapse;
+              font-size: 11pt;
+              margin-top: 12pt;
+              margin-bottom: 8pt;
+            }
+            table.sign-two-col {
+              width: 100%;
+              border-collapse: collapse;
+              font-size: 11pt;
+            }
+            table.sign-two-col td {
+              width: 50%;
+              text-align: center;
+              vertical-align: top;
+            }
+            .sign-space { height: 50pt; }
+            .sign-name-bold { font-weight: bold; text-decoration: underline; }
+            .doc-lampiran-title {
+              text-align: center;
+              font-weight: bold;
+              font-size: 11.5pt;
+              text-transform: uppercase;
+              margin-bottom: 12pt;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="LpdSection">
+            ${mainHtml}
+            ${photoSectionHtml}
+          </div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const tgl = document.getElementById('inTglMulai').value || 'LPD';
+      a.download = `LPD_${tgl}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPelaksanaAdmin();
+      renderChronologyAdmin();
+      generateNarrativeReport();
+    });
+  </script>
+</body>
+</html>
